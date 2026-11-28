@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Story Kernel - Karinderya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1 data-t="title"></h1>
+    <span id="clock" class="badge"></span>
+    <span id="modeBadge" class="badge"></span>
+    <button id="btnView" class="btn primary" data-t="viewBtn"></button>
+  </header>
+  <div class="awning" aria-hidden="true"></div>
+
+  <section class="toolbar" aria-label="Simulation controls">
+    <div class="group">
+      <button id="btnStart" class="btn primary" data-t="btnStart"></button>
+      <button id="btnPause" class="btn" data-t="btnPause"></button>
+      <button id="btnStep" class="btn" data-t="btnStep"></button>
+      <button id="btnReset" class="btn" data-t="btnReset"></button>
+    </div>
+    <div class="group">
+      <label><span data-t="lblAlgo"></span>
+        <select id="algo">
+          <option value="FCFS">FCFS</option>
+          <option value="SJF">SJF</option>
+          <option value="RR">Round Robin</option>
+          <option value="PRIORITY">Priority</option>
+        </select></label>
+      <label><span data-t="lblQuantum"></span><input id="quantum" type="number" min="1" value="2" /></label>
+      <label><span data-t="lblSpeed"></span>
+        <select id="speed">
+          <option value="1000">Slow</option>
+          <option value="500" selected>Normal</option>
+          <option value="150">Fast</option>
+        </select></label>
+      <label><span data-t="lblWorkload"></span><select id="workload"></select></label>
+    </div>
+  </section>
+
+  <main class="layout">
+    <div class="stage">
+      <div class="duo">
+        <section class="panel"><h2 data-t="cpu"></h2><div id="cpu"></div></section>
+        <section class="panel"><h2 data-t="readyQueue"></h2><div id="queue"></div></section>
+      </div>
+
+      <section class="panel">
+        <h2 data-t="gantt"></h2>
+        <div id="gantt"></div>
+        <h3 data-t="timeMachine"></h3>
+        <div class="slider-row"><input id="slider" type="range" min="0" max="0" value="0" aria-label="Time Machine" /><small id="sliderLbl"></small></div>
+      </section>
+
+      <section class="panel"><h2 data-t="why"></h2><div id="whyBox"></div></section>
+    </div>
+
+    <aside class="side">
+      <section class="panel">
+        <h2 data-t="syscalls"></h2>
+        <div class="syscalls">
+          <input id="newName" type="text" placeholder="Name (optional)" />
+          <input id="newPrio" type="number" min="1" value="2" title="Priority" />
+          <input id="newBursts" type="text" value="4,2,3" title="CPU,I/O,CPU..." />
+        </div>
+        <label class="check"><input id="asChild" type="checkbox" /> <span data-t="asChild"></span></label>
+        <div class="syscalls"><button id="sysCreate" class="btn primary" data-t="sysCreate"></button></div>
+        <div class="syscalls">
+          <button id="sysTerminate" class="btn" data-t="sysTerminate"></button>
+          <button id="sysThread" class="btn" data-t="sysThread"></button>
+          <button id="sysJoin" class="btn" data-t="sysJoin"></button>
+          <button id="sysIO" class="btn" data-t="sysIO"></button>
+          <button id="sysYield" class="btn" data-t="sysYield"></button>
+        </div>
+        <div id="sysMsg" role="status"></div>
+      </section>
+      <section class="panel"><h2 data-t="metrics"></h2><div id="metrics"></div></section>
+      <section class="panel"><h2 data-t="kernelLog"></h2><div id="log"></div></section>
+    </aside>
+  </main>
+
+  <div class="lower">
+    <section class="panel scroll"><h2 data-t="pcb"></h2><div id="procTable"></div></section>
+    <section class="panel"><h2 data-t="tcb"></h2><div id="threads" class="scroll"></div></section>
+
+    <section class="panel wide">
+      <h2 data-t="dlTitle"></h2>
+      <div class="syscalls">
+        <button id="dlStep" class="btn primary" data-t="dlStep"></button>
+        <button id="dlAuto" class="btn" data-t="dlAuto"></button>
+        <button id="dlReset" class="btn" data-t="dlReset"></button>
+        <button id="dlResolve" class="btn" data-t="dlResolve"></button>
+        <label class="check"><input id="dlSafe" type="checkbox" /> <span data-t="dlSafe"></span></label>
+      </div>
+      <div id="dlBody"></div>
+    </section>
+
+    <section class="panel wide scroll">
+      <h2 data-t="benchmark"></h2>
+      <div><button id="runBench" class="btn primary" data-t="runBench"></button></div>
+      <div id="bench"></div>
+    </section>
+  </div>
+
+  <script src="model.js"></script>
+  <script src="sched.js"></script>
+  <script src="engine.js"></script>
+  <script src="storyMap.js"></script>
+  <script src="workloads.js"></script>
+  <script src="kernel.js"></script>
+  <script src="ui.js"></script>
+  <script src="deadlock.js"></script>
+</body>
+</html>
