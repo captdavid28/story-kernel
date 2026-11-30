@@ -4,10 +4,9 @@ A scenario-driven mini-OS simulator for ITEC 55 (Platform Technologies), Cavite 
 It simulates a kernel, processes, threads and CPU scheduling, and retells everything as a
 **karinderya** (a customer's order = a process, the cook = the CPU, and so on).
 
-- **Live demo:** `<https://github.com/captdavid28/story-kernel>`
-- **Author:** `<<Mercader, David Shawn >`, `<BSIT 2-5>`
-- **Author:** `<<Sanico, Jerymie >`, `<BSIT 2-5>`
-
+- **Live demo:** https://captdavid28.github.io/story-kernel/
+- **Source code:** https://github.com/captdavid28/story-kernel
+- **Authors:** Mercader, David Shawn (BSIT 2-5) and Sanico, Jerymie (BSIT 2-5)
 ## Features
 
 | Area | What it does |
@@ -32,7 +31,7 @@ It simulates a kernel, processes, threads and CPU scheduling, and retells everyt
 | Component | Version |
 |---|---|
 | HTML / CSS / JavaScript | HTML5, CSS3, ES2020 (no transpiler) |
-| Tested browser | `<Version 158.0.8127.88>` |
+| Tested browser | Google Chrome 158.0.8127.88 |
 
 ## How to run
 
